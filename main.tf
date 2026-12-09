@@ -87,5 +87,15 @@ resource "azurerm_automanage_configuration" "automanage_configurations" {
       time_zone = backup.value.time_zone
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
